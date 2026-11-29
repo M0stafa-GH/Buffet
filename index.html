@@ -6,6 +6,7 @@
 <link rel="manifest" href="manifest.json" id="mf"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>if(location.hash==="#admin")document.getElementById("mf").href="manifest-admin.json"</script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root{--bg:#EEF3F1;--sf:#fff;--ink:#12302B;--mut:#5F7872;--pri:#0E6B5B;--on:#fff;--ln:#D3DFDB;--bad:#C2312D;--ok:#1B7F4B}
 @media (prefers-color-scheme:dark){:root{--bg:#0F1A18;--sf:#182724;--ink:#E4F0EC;--mut:#8FAAA3;--pri:#3FBFA6;--on:#06201B;--ln:#2A3F3B;--bad:#FF7A72;--ok:#5FD08F}}
@@ -27,8 +28,8 @@ main{flex:1;overflow-y:auto;padding:10px 12px 20px;max-width:900px;width:100%;ma
 .b.m{background:var(--bg);color:var(--ink);border:1.5px solid var(--ln)}
 .q{width:64px;height:54px;text-align:center;font:800 22px Cairo,sans-serif;border:1.5px solid var(--ln);border-radius:14px;background:var(--bg);color:var(--ink);padding:0}
 .q.w{width:96px}.q.s{width:56px;height:42px;font-size:18px}
-nav{display:flex;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0)}
-nav button{flex:1;border:0;background:none;color:var(--mut);font:600 15px Cairo,sans-serif;padding:14px 4px;min-height:60px}
+nav{display:flex;overflow-x:auto;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1 0 auto;border:0;background:none;color:var(--mut);font:600 14px Cairo,sans-serif;padding:14px 10px;min-height:60px}
 nav button.on{color:var(--pri);box-shadow:inset 0 3px 0 var(--pri)}
 .bad{color:var(--bad);font-weight:800}.ok{color:var(--ok);font-weight:800}
 .act{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
@@ -57,7 +58,9 @@ import{initializeApp,deleteApp}from"https://www.gstatic.com/firebasejs/10.12.2/f
 import{getAuth,createUserWithEmailAndPassword,signInAnonymously,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getFirestore,collection,doc,addDoc,setDoc,updateDoc,deleteDoc,deleteField,getDoc,getDocs,onSnapshot,query,where,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-const ITEMS=["شاى فتله ليبتون", "شاء فتلة بحليب", "شاى فتله كرك", "سحلب", "اعشاب", "قهوة تركى عادية", "قهوة فرنساوى", "قهوة ابو عوف", "كابتشينو", "نسكافية كلاسيك", "نسكافية لبن", "كوفى ميكس", "لبن سادة", "اضافه لبن", "كنز كوكا كولا", "كنز جيب", "عصير علب", "اسبيرو اسباتيس", "فيورى", "عصير هيلثى", "دبل دير", "زبادو", "بريل", "فيروز", "رانى", "فروتس", "فيو كولا", "هيلثى كولا", "ريد بول", "كانز تويست", "مياه 6", "مياه 7", "بيك رولز", "بيك رولز كبير", "ويندز", "شيبسى بانواعه 11", "شيبسى بانواعه 16", "بريك كبير", "شيتوس 11", "دوريتوس 8", "دوريتوس 11", "بريك", "جاجوار 11", "جاجوار 16", "صن بايتس16", "صن بايتس 11", "فلامنكو كبير", "فلامنكو صغير", "شيبسى توست", "بسكوت اولكر ساده", "بسكوت اولكر عجوه", "بسكوت اولكر كبير", "مولتو كينج", "مولتو كبير", "مولتو مينى", "فريسكا", "فريسكا كبيره", "هوهوز", "هوهوز ميكس", "توينكز", "توينكز ميكس", "تودو", "بسكوت اونيرو", "بسكوت اونيرو كبير", "بسكوت معمول", "بسكوت شاى", "بسكوت لوكس", "بسكوت كوكا", "بسكوت داتو", "بسكوت هالى", "بسكوت شوفان كبير", "بسكوت شوفان شيكولاته", "بسكوت شوفان ساده", "بسكوت نايس", "دولشى", "بسكوت ويفر", "بسكريم صغير", "بسكريم كبير", "لمبادا 7", "لمبادا فامليي 12", "كيك دورو 12", "كيك دورو 15", "هوهوز كبير اوووي", "اوريو", "شيكولاته ديرى ميلك", "شيكولاته مورو", "بابلي", "كتاكيتو", "لاراش", "شوجر", "شكولاتة تويكس45", "بالاكس", "جلاكسي", "بلوكس 7", "بلوكس 12", "كتكات 2", "كتكات", "تاو تاو", "سي كمارا", "بسكوت سادة", "شوكلاتة سي كمارا", "باتية", "مخبوزات ب 20", "مخبوزات ب 25", "ريتس", "جي كولا", "ديلينو", "توريكس", "براندبيت", "مارشيملو 11", "ساندوتش فول", "ساندوتش طعمية", "ساندوتش بطاطس", "ساندوتش لانشون دجاج", "ساندوتش لانشون لحم", "ساندوتش جبنه رومى", "ساندوتش جبنه فيتا", "ساندوتش بابا غنوج", "ساندوتش بيض مسلوق", "ساندوتش بيض اومليت", "ساندوتش ميكس", "ساندوتش حلاوة بالقشطة", "طبق فول", "طبق بطاطس", "قرس طعمية", "بيضه مسلوقه", "علبه سلطه", "فول اسكندرانى", "طبق فيتا", "رغيف عيش شامى", "رغيف عيش بلدى", "مسقعة باللحمة المفرومة", "ساندوتش مسقعه", "بطاطس مهروسه", "لانشون على رومى", "اومليت علي رومي", "بطاطس علي رومي", "بيض بالبسطرمة", "مربي", "وجبة فاهيتا", "كبدة", "شيش", "استريبس", "نجرسكو", "كفتة", "حواوشي", "نص فرخة", "بيتزا فراخ", "ربع فرخة", "سجق", "وجبه بوكس", "بشامل", "برجر بالبيض", "برجر سادة", "وجبة شيش", "فيلية", "فاهيتا", "شاورما", "هوت دوج"];
+const BASE=["شاى فتله ليبتون", "شاء فتلة بحليب", "شاى فتله كرك", "سحلب", "اعشاب", "قهوة تركى عادية", "قهوة فرنساوى", "قهوة ابو عوف", "كابتشينو", "نسكافية كلاسيك", "نسكافية لبن", "كوفى ميكس", "لبن سادة", "اضافه لبن", "كنز كوكا كولا", "كنز جيب", "عصير علب", "اسبيرو اسباتيس", "فيورى", "عصير هيلثى", "دبل دير", "زبادو", "بريل", "فيروز", "رانى", "فروتس", "فيو كولا", "هيلثى كولا", "ريد بول", "كانز تويست", "مياه 6", "مياه 7", "بيك رولز", "بيك رولز كبير", "ويندز", "شيبسى بانواعه 11", "شيبسى بانواعه 16", "بريك كبير", "شيتوس 11", "دوريتوس 8", "دوريتوس 11", "بريك", "جاجوار 11", "جاجوار 16", "صن بايتس16", "صن بايتس 11", "فلامنكو كبير", "فلامنكو صغير", "شيبسى توست", "بسكوت اولكر ساده", "بسكوت اولكر عجوه", "بسكوت اولكر كبير", "مولتو كينج", "مولتو كبير", "مولتو مينى", "فريسكا", "فريسكا كبيره", "هوهوز", "هوهوز ميكس", "توينكز", "توينكز ميكس", "تودو", "بسكوت اونيرو", "بسكوت اونيرو كبير", "بسكوت معمول", "بسكوت شاى", "بسكوت لوكس", "بسكوت كوكا", "بسكوت داتو", "بسكوت هالى", "بسكوت شوفان كبير", "بسكوت شوفان شيكولاته", "بسكوت شوفان ساده", "بسكوت نايس", "دولشى", "بسكوت ويفر", "بسكريم صغير", "بسكريم كبير", "لمبادا 7", "لمبادا فامليي 12", "كيك دورو 12", "كيك دورو 15", "هوهوز كبير اوووي", "اوريو", "شيكولاته ديرى ميلك", "شيكولاته مورو", "بابلي", "كتاكيتو", "لاراش", "شوجر", "شكولاتة تويكس45", "بالاكس", "جلاكسي", "بلوكس 7", "بلوكس 12", "كتكات 2", "كتكات", "تاو تاو", "سي كمارا", "بسكوت سادة", "شوكلاتة سي كمارا", "باتية", "مخبوزات ب 20", "مخبوزات ب 25", "ريتس", "جي كولا", "ديلينو", "توريكس", "براندبيت", "مارشيملو 11", "ساندوتش فول", "ساندوتش طعمية", "ساندوتش بطاطس", "ساندوتش لانشون دجاج", "ساندوتش لانشون لحم", "ساندوتش جبنه رومى", "ساندوتش جبنه فيتا", "ساندوتش بابا غنوج", "ساندوتش بيض مسلوق", "ساندوتش بيض اومليت", "ساندوتش ميكس", "ساندوتش حلاوة بالقشطة", "طبق فول", "طبق بطاطس", "قرس طعمية", "بيضه مسلوقه", "علبه سلطه", "فول اسكندرانى", "طبق فيتا", "رغيف عيش شامى", "رغيف عيش بلدى", "مسقعة باللحمة المفرومة", "ساندوتش مسقعه", "بطاطس مهروسه", "لانشون على رومى", "اومليت علي رومي", "بطاطس علي رومي", "بيض بالبسطرمة", "مربي", "وجبة فاهيتا", "كبدة", "شيش", "استريبس", "نجرسكو", "كفتة", "حواوشي", "نص فرخة", "بيتزا فراخ", "ربع فرخة", "سجق", "وجبه بوكس", "بشامل", "برجر بالبيض", "برجر سادة", "وجبة شيش", "فيلية", "فاهيتا", "شاورما", "هوت دوج"];
+const ITEMS=BASE.slice(),PRICE={},ITD={};
+function subItems(){onSnapshot(collection(db,'items'),s=>{s.docs.forEach(d=>{const i=+d.id,x=d.data();ITD[d.id]=x;if(x.n)ITEMS[i]=x.n;if(x.price!==undefined)PRICE[i]=x.price});for(let k=0;k<ITEMS.length;k++)if(ITEMS[k]===undefined)ITEMS[k]='صنف '+k;later(()=>{ADM?adm():(P?emp():0)})},()=>{})}
 const FL=['الثاني','الثالث','الرابع','الخامس','السادس','السابع','كافيتيريا'];
 const OUT=FL.concat(['خارجي','هالك']);
 const $=id=>document.getElementById(id);
@@ -73,7 +76,7 @@ try{const app=initializeApp(CFG);auth=getAuth(app);db=getFirestore(app)}catch(e)
 const busy=()=>/INPUT|TEXTAREA/.test(document.activeElement.tagName);
 let idle=null;const later=f=>{idle=f;if(!busy())f()};
 document.addEventListener('focusout',()=>setTimeout(()=>{if(idle&&!busy()){const f=idle;idle=null;f()}},150));
-if(auth)onAuthStateChanged(auth,u=>{U=u;if(!u&&!ADM){signInAnonymously(auth).catch(()=>$('m').innerHTML='<div class="em">فعّل Anonymous في Authentication.</div>');return}
+if(auth)onAuthStateChanged(auth,u=>{U=u;if(u&&!window._isub){window._isub=1;subItems()}if(!u&&!ADM){signInAnonymously(auth).catch(()=>$('m').innerHTML='<div class="em">فعّل Anonymous في Authentication.</div>');return}
  ADM?adminStart():empStart()});
 
 /* ================= الموظف ================= */
@@ -112,8 +115,8 @@ async function sendOrder(){
  catch(e){toast('فشل الإرسال، اتأكد من النت');$('send').disabled=false}}
 
 /* ================= الأدمن ================= */
-let STAFF=[],ORD=[],LED={},S={pm:'w',rf:'all',tab:'ord',d:iso(new Date()),mode:'in',dest:'الثاني',ct:'count',q:'',only:false},recs=null,unsubs=[];
-const TABS=[['ord','الطلبات'],['mv','صرف/استلام'],['cnt','جرد'],['rep','التقرير'],['stf','الموظفين']];
+let STAFF=[],ORD=[],LED={},S={op:0,eo:null,pm:'w',rf:'all',tab:'ord',d:iso(new Date()),mode:'in',dest:'الثاني',ct:'count',q:'',only:false},recs=null,unsubs=[];
+const TABS=[['ord','الطلبات'],['mv','صرف/استلام'],['cnt','جرد'],['rep','التقرير'],['stf','الموظفين'],['itm','الأصناف']];
 function adminStart(){
  unsubs.forEach(f=>f());unsubs=[];
  if(!U||U.email!==ADMIN_EMAIL){$('nv').hidden=true;$('m').innerHTML='<h2>دخول الأدمن</h2><input class="in" id="em" type="email" placeholder="الإيميل" dir="ltr"><input class="in" id="pw" type="password" placeholder="كلمة السر" dir="ltr"><button class="btn" id="li" style="width:100%">دخول</button>';return}
@@ -135,7 +138,7 @@ function adm(){
  const pend=ORD.filter(o=>o.status==='pending').length;
  $('nv').innerHTML=TABS.map(t=>`<button data-tab="${t[0]}" class="${S.tab===t[0]?'on':''}">${t[1]}${t[0]==='ord'&&pend?' ('+pend+')':''}</button>`).join('');
  const m=$('m'),sc=m.scrollTop;let h='';
- if(S.tab==='ord')h=ordersView();else if(S.tab==='rep')h=reportView();else if(S.tab==='stf')h=staffView();else{
+ if(S.tab==='ord')h=ordersView();else if(S.tab==='rep')h=reportView();else if(S.tab==='stf')h=staffView();else if(S.tab==='itm')h=itemsView();else{
   if(S.tab==='mv')h+=chips([['in','استلام']].concat(OUT.map(x=>['o:'+x,x==='خارجي'?'تحويلات خارجي':'صرف: '+x])),S.mode==='in'?'in':'o:'+S.dest,'mode');
   else h+=chips([['open','فتح الأسبوع'],['count','جرد اليوم'],['in','استلام'],['ext','تحويلات خارجي']],S.ct,'ct');
   h+='<input class="in" id="sq" type="search" placeholder="ابحث عن صنف" value="'+esc(S.q)+'">';
@@ -149,12 +152,53 @@ function staffView(){
  let h='<div class="card"><h3>إضافة موظف</h3><input class="in" id="sn" placeholder="الاسم" value="'+esc(S.sn||'')+'"><input class="in" id="sp" placeholder="الرقم السري (٦ خانات أو أكتر)" dir="ltr" value="'+esc(S.sp||'')+'">'+chips(FL.map(x=>[x,x==='كافيتيريا'?x:'دور '+x]),S.sf||'','sf')+'<button class="btn" id="sa" style="width:100%">إضافة</button></div>';
  FL.forEach(f=>{const L=STAFF.filter(x=>x.floor===f);if(L.length)h+='<h3>'+(f==='كافيتيريا'?f:'دور '+f)+'</h3>'+L.map(x=>`<div class="row"><span class="nm">${esc(x.name)}</span><button class="btn d" data-sd="${x.id}">حذف</button></div>`).join('')});
  return h}
+function fT(ts){try{return ts&&ts.toDate?ts.toDate().toLocaleString('ar-EG',{weekday:'short',day:'numeric',month:'numeric',hour:'numeric',minute:'2-digit'}):''}catch(e){return''}}
+const BK='<div class="act"><button class="btn o" data-bk="1">تنزيل نسخة احتياطية كاملة</button></div>';
+const dn=f=>f==='خارجي'?'تحويلات خارجي':(f==='كافيتيريا'||f==='هالك')?f:'دور '+f;
+function itemsView(){
+ let h='<div class="card"><h3>إضافة صنف جديد</h3><input class="in" id="in_n" placeholder="اسم الصنف"><input class="in" id="in_p" inputmode="decimal" placeholder="السعر (اختياري)" dir="ltr"><button class="btn" id="ia" style="width:100%">إضافة</button></div><input class="in" id="sq" type="search" placeholder="ابحث عن صنف" value="'+esc(S.q)+'">';
+ const L=ITEMS.map((x,i)=>[x,i]).filter(x=>!S.q.trim()||x[0].includes(S.q.trim()));
+ return h+L.map(([x,i])=>`<div class="row"><input class="in" style="margin:0" data-in="${i}" value="${esc(x)}"><input class="q w" inputmode="decimal" data-ip="${i}" value="${PRICE[i]??''}" placeholder="سعر"></div>`).join('')}
 function ordersView(){
- const P_=ORD.filter(o=>o.status==='pending').sort((a,b)=>(a.createdAt?.seconds||9e9)-(b.createdAt?.seconds||9e9));
- const D=ORD.filter(o=>o.status!=='pending').sort((a,b)=>(b.createdAt?.seconds||9e9)-(a.createdAt?.seconds||9e9)).slice(0,12);
- const card=(o,p)=>`<div class="card"><h3>${esc(o.name)} <span class="tag">${o.floor==='كافيتيريا'?o.floor:'دور '+esc(o.floor)}</span> <small>${o.date}</small></h3>`+Object.entries(o.items||{}).map(([i,v])=>`<div class="ln"><span>${esc(ITEMS[i])}</span>${p?`<input class="q s" inputmode="numeric" data-oe="${o.id}|${i}" value="${v}">`:'<b>'+v+'</b>'}</div>`).join('')+
-  (p?`<div class="act"><button class="btn" data-ok="${o.id}">تأكيد</button><button class="btn d" data-no="${o.id}">رفض</button></div>`:`<div class="act"><span class="tag ${o.status==='confirmed'?'ok':'bad'}">${o.status==='confirmed'?'تم التأكيد':'مرفوض'}</span><button class="btn o" data-un="${o.id}">رجوع لمعلق</button></div>`)+'</div>';
- return(P_.length?(P_.length>1?'<div class="act"><button class="btn" data-okall="1">تأكيد الكل ('+P_.length+')</button></div>':'')+P_.map(o=>card(o,1)).join(''):'<div class="em">مفيش طلبات معلقة ✓</div>')+(D.length?'<h3>آخر الطلبات</h3>'+D.map(o=>card(o,0)).join(''):'')}
+ const so=(a,b)=>(b.createdAt?.seconds||9e9)-(a.createdAt?.seconds||9e9);
+ const P_=ORD.filter(o=>o.status==='pending').sort((a,b)=>so(b,a));
+ const A=ORD.filter(o=>o.status!=='pending').sort(so),np=Math.max(1,Math.ceil(A.length/10)),pg=Math.max(0,Math.min(S.op,np-1)),D=A.slice(pg*10,pg*10+10);
+ const card=o=>{const p=o.status==='pending',ed=p||S.eo===o.id;
+  const tm=`<div class="sub">أُرسل: ${fT(o.createdAt)||'—'}${o.confirmedAt?' · اتأكد: '+fT(o.confirmedAt):''}${o.edited?' · <b>معدّل'+(o.editedAt?' '+fT(o.editedAt):'')+'</b>':''}</div>`;
+  const act=p?`<div class="act"><button class="btn" data-ok="${o.id}">تأكيد</button><button class="btn d" data-no="${o.id}">رفض</button></div>`:ed?`<div class="act"><button class="btn" data-eo="">تم التعديل</button></div>`:`<div class="act"><span class="tag ${o.status==='confirmed'?'ok':'bad'}">${o.status==='confirmed'?'تم التأكيد':'مرفوض'}</span><button class="btn o" data-eo="${o.id}">تعديل</button><button class="btn o" data-un="${o.id}">رجوع لمعلق</button></div>`;
+  return`<div class="card"><h3>${esc(o.name)} <span class="tag">${esc(dn(o.floor))}</span> <small>${o.date}</small></h3>${tm}`+Object.entries(o.items||{}).map(([i,v])=>`<div class="ln"><span>${esc(ITEMS[i])}</span>${ed?`<span class="st"><input class="q s" inputmode="numeric" data-oe="${o.id}|${i}" value="${v}"><button class="btn d" data-ox="${o.id}|${i}" style="min-height:42px;padding:6px 12px">×</button></span>`:'<b>'+v+'</b>'}</div>`).join('')+(ed?`<input class="in" list="il" placeholder="＋ ضيف صنف (اكتب الاسم واختار)" data-ai="${o.id}" style="margin-top:8px">`:'')+act+'</div>'};
+ let h=(P_.length?(P_.length>1?'<div class="act"><button class="btn" data-okall="1">تأكيد الكل ('+P_.length+')</button></div>':'')+P_.map(card).join(''):'<div class="em">مفيش طلبات معلقة ✓</div>');
+ if(A.length){h+='<h3>كل الطلبات ('+A.length+')</h3>'+D.map(card).join('');
+  if(np>1)h+=`<div class="act" style="align-items:center;justify-content:space-between"><button class="chip" data-op="-1"${pg?'':' disabled'}>‹ الأحدث</button><span>صفحة ${pg+1} من ${np}</span><button class="chip" data-op="1"${pg<np-1?'':' disabled'}>الأقدم ›</button></div>`}
+ return h+'<datalist id="il">'+ITEMS.map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist>'}
+function dayView(){
+ const d=S.d;
+ let h=chips([['d','يومي'],['w','أسبوعي'],['m','شهري']],S.pm,'pm')+`<div class="act" style="align-items:center;justify-content:space-between"><button class="chip" data-pn="-1">السابق ›</button><b>${d}</b><button class="chip" data-pn="1">‹ التالي</button></div>`+chips([['all','كل الأدوار']].concat(OUT.map(x=>[x,x==='خارجي'?'تحويلات خارجي':x])),S.rf,'rf');
+ const os=ORD.filter(o=>o.status==='confirmed'&&o.date===d);let any=false;
+ (S.rf==='all'?OUT:[S.rf]).forEach(f=>{const m={};os.filter(o=>o.floor===f).forEach(o=>Object.entries(o.items||{}).forEach(([i,v])=>m[i]=(m[i]||0)+v));Object.values(LED).forEach(r=>{if(r.t==='out'&&r.de===f&&r.d===d)m[r.i]=(m[r.i]||0)+r.q});
+  const ks=Object.keys(m);if(!ks.length)return;any=true;
+  h+=`<div class="card"><h3>${esc(dn(f))}</h3>`+ks.map(i=>`<div class="ln"><span>${esc(ITEMS[i])}</span><b>${m[i]}</b></div>`).join('')+os.filter(o=>o.floor===f).map(o=>`<div class="sub">${esc(o.name)}: أُرسل ${fT(o.createdAt)||'—'}${o.confirmedAt?' · اتأكد '+fT(o.confirmedAt):''}${o.edited?' · معدّل':''}</div>`).join('')+'</div>'});
+ const ins={};Object.values(LED).forEach(r=>{if(r.t==='in'&&r.d===d)ins[r.i]=(ins[r.i]||0)+r.q});
+ if(S.rf==='all'&&Object.keys(ins).length){any=true;h+='<div class="card"><h3>استلام</h3>'+Object.keys(ins).map(i=>`<div class="ln"><span>${esc(ITEMS[i])}</span><b>${ins[i]}</b></div>`).join('')+'</div>'}
+ if(!any)h+='<div class="em">مفيش حركة في اليوم ده.</div>';
+ return h+BK}
+function exportXL(){
+ if(!window.XLSX){toast('مكتبة الإكسل لسه بتتحمل، جرب كمان شوية');return}
+ const D=window._D,[a,b]=window._per,mo=S.pm==='m';
+ const H=['م','الصنف','السعر','فتح','استلام'].concat(FL.map(dn)).concat(['هالك','تحويلات خارجي','إجمالي الصرف','المتوقع','الجرد','الفرق','قيمة الفرق']);
+ const fx=(f,v)=>({t:typeof v==='number'?'n':'s',f,v});
+ const rows=D.map((x,k)=>{const r=k+2,fl=FL.map(f=>x.bf[f]||0),h2=x.bf['هالك']||0,tot=fl.reduce((s,y)=>s+y,0)+h2+x.ext,exp=x.ob+x.inn-tot,df=x.cnt===null?'':(mo?x.df:Math.round((x.cnt-exp)*100)/100),pr=PRICE[k];
+  return[k+1,x.n,pr===undefined?'':pr,x.ob,x.inn].concat(fl).concat([h2,x.ext,fx(`SUM(F${r}:N${r})`,tot),fx(`D${r}+E${r}-O${r}`,exp),x.cnt===null?'':x.cnt,mo?(df===null?'':df):fx(`IF(Q${r}="","",Q${r}-P${r})`,df),fx(`IF(R${r}="","",R${r}*C${r})`,(df===''||df===null||pr===undefined)?'':df*pr)])});
+ const n=D.length+1,L='DEFGHIJKLMNOP'.split(''),tr=['','الإجمالي',''];
+ L.forEach(c=>tr.push(fx(`SUM(${c}2:${c}${n})`,0)));tr.splice(5,0);
+ const tot=[ '', 'الإجمالي','' ].concat(L.map(c=>fx(`SUM(${c}2:${c}${n})`,0))).concat(['','',fx(`SUM(S2:S${n})`,0)]);
+ const ws=XLSX.utils.aoa_to_sheet([H].concat(rows,[tot]));
+ ws['!cols']=H.map((x,i)=>({wch:i===1?26:11}));
+ const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}],CalcPr:{fullCalcOnLoad:true}};
+ XLSX.utils.book_append_sheet(wb,ws,'الجرد');XLSX.writeFile(wb,'inventory-'+(mo?'month-'+a.slice(0,7):'week-'+a)+'.xlsx');toast('تم تنزيل ملف الإكسل')}
+function backup(){
+ const o={at:new Date().toISOString(),orders:ORD,ledger:LED,staff:STAFF,items:ITD};
+ const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));l.download='buffet-backup-'+iso(new Date())+'.json';document.body.appendChild(l);l.click();l.remove()}
 function wk(d){const x=new Date(d+'T00:00:00');x.setDate(x.getDate()-(x.getDay()+1)%7);return iso(x)}
 function addD(d,n){const x=new Date(d+'T00:00:00');x.setDate(x.getDate()+n);return iso(x)}
 function rng(){if(S.pm==='m'){const a=S.d.slice(0,7)+'-01',x=new Date(a+'T00:00:00');x.setMonth(x.getMonth()+1);x.setDate(0);return[a,iso(x)]}const a=wk(S.d);return[a,addD(a,6)]}
@@ -169,24 +213,25 @@ function wd(i,a,b){
  if(c){let e2=ob;ps.forEach(r=>{if(r.d<=c.d){if(r.t==='in')e2+=r.q;else if(r.t==='out')e2-=r.q}});cnt=c.q;df=Math.round((c.q-e2)*100)/100}
  return{ob,inn,out,cnt,df,bf}}
 function reportView(){
+ if(S.pm==='d')return dayView();
  const[a,b]=rng(),PS=[];let s0=a;while(s0<=b){const w=addD(wk(s0),6),e=w<b?w:b;PS.push([s0,e]);s0=addD(e,1)}
  const sum=(l,k)=>l.reduce((x,y)=>x+y[k],0);
  const D=ITEMS.map((n,i)=>{const ws=PS.map(p=>wd(i,p[0],p[1])),dfs=ws.filter(x=>x.df!==null),bf={};
   ws.forEach(x=>{for(const k in x.bf)bf[k]=(bf[k]||0)+x.bf[k]});
   const ex=bf['خارجي']||0;return{n,ob:ws[0].ob,inn:sum(ws,'inn'),out:sum(ws,'out')-ex,ext:ex,cnt:dfs.length?dfs[dfs.length-1].cnt:null,df:dfs.length?Math.round(sum(dfs,'df')*100)/100:null,bf}});
- const fl=S.rf!=='all';
+ window._D=D;window._per=[a,b];const fl=S.rf!=='all';
  let L=D.filter(x=>fl?(x.bf[S.rf]||0)>0:(x.ob||x.inn||x.out||x.ext||x.cnt!==null));
  if(S.only&&!fl)L=L.filter(x=>x.df);
  const bad=D.filter(x=>x.df).length,cn=D.filter(x=>x.cnt!==null).length;
  const fm=d=>d===null?'—':d<0?`<span class="bad">-${-d}</span>`:d>0?`<span class="ok">+${d}</span>`:'<span class="ok">✓</span>';
  const lab=S.pm==='m'?'شهر '+a.slice(0,7):'أسبوع '+a+' ← '+b;
  window._txt='تقرير '+lab+(fl?' - '+S.rf:'')+'\n'+L.map(x=>fl?x.n+': '+x.bf[S.rf]:x.n+': فتح '+x.ob+' / استلام '+x.inn+' / صرف '+x.out+' / خارجي '+x.ext+' / جرد '+(x.cnt===null?'—':x.cnt)+' / فرق '+(x.df===null?'—':x.df)).join('\n');
- let h=chips([['w','أسبوعي'],['m','شهري']],S.pm,'pm')+`<div class="act" style="align-items:center;justify-content:space-between"><button class="chip" data-pn="-1">السابق ›</button><b>${lab}</b><button class="chip" data-pn="1">‹ التالي</button></div>`;
+ let h=chips([['d','يومي'],['w','أسبوعي'],['m','شهري']],S.pm,'pm')+`<div class="act" style="align-items:center;justify-content:space-between"><button class="chip" data-pn="-1">السابق ›</button><b>${lab}</b><button class="chip" data-pn="1">‹ التالي</button></div>`;
  h+=chips([['all','كل الأدوار']].concat(OUT.map(x=>[x,x==='خارجي'?'تحويلات خارجي':x])),S.rf,'rf');
- h+=`<p>تم جرد <b>${cn}</b> صنف، والفروقات في <b class="${bad?'bad':'ok'}">${bad}</b> صنف.</p><div class="act"><button class="btn${S.only?'':' o'}" data-f="1">${S.only?'عرض الكل':'الفروقات فقط'}</button><button class="btn o" data-cp="1">نسخ التقرير</button></div>`;
+ h+=`<p>تم جرد <b>${cn}</b> صنف، والفروقات في <b class="${bad?'bad':'ok'}">${bad}</b> صنف.</p><div class="act"><button class="btn${S.only?'':' o'}" data-f="1">${S.only?'عرض الكل':'الفروقات فقط'}</button><button class="btn o" data-cp="1">نسخ التقرير</button><button class="btn o" data-xl="1">تصدير إكسل</button></div>`;
  h+=fl?'<div class="rt rt2 h"><span>الصنف</span><span>'+(S.rf==='خارجي'?'تحويلات':'صرف '+esc(S.rf))+'</span></div>':'<div class="rt rt7 h"><span>الصنف</span><span>فتح</span><span>استلام</span><span>صرف</span><span>خارجي</span><span>جرد</span><span>فرق</span></div>';
  h+=L.length?L.map(x=>fl?`<div class="rt rt2"><span>${esc(x.n)}</span><span>${x.bf[S.rf]}</span></div>`:`<div class="rt rt7"><span>${esc(x.n)}</span><span>${x.ob}</span><span>${x.inn}</span><span>${x.out}</span><span>${x.ext}</span><span>${x.cnt===null?'—':x.cnt}</span><span>${fm(x.df)}</span></div>`).join(''):'<div class="em">مفيش حركة في الفترة دي.</div>';
- return h}
+ h+=BK;return h}
 
 /* ================= الأحداث ================= */
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -209,11 +254,17 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.f){S.only=!S.only;adm()}
  else if(d.pm){S.pm=d.pm;adm()}
  else if(d.rf){S.rf=d.rf;adm()}
- else if(d.pn){const k=+d.pn,x=new Date(S.d+'T00:00:00');if(S.pm==='m'){x.setDate(1);x.setMonth(x.getMonth()+k)}else x.setDate(x.getDate()+7*k);S.d=iso(x);$('dt').value=S.d;adm()}
- else if(d.ok)await updateDoc(doc(db,'orders',d.ok),{status:'confirmed'});
+ else if(d.pn){const k=+d.pn,x=new Date(S.d+'T00:00:00');if(S.pm==='m'){x.setDate(1);x.setMonth(x.getMonth()+k)}else x.setDate(x.getDate()+(S.pm==='d'?1:7)*k);S.d=iso(x);$('dt').value=S.d;adm()}
+ else if(d.ok)await updateDoc(doc(db,'orders',d.ok),{status:'confirmed',confirmedAt:serverTimestamp()});
  else if(d.no)await updateDoc(doc(db,'orders',d.no),{status:'rejected'});
- else if(d.un)await updateDoc(doc(db,'orders',d.un),{status:'pending'});
- else if(d.okall){for(const o of ORD.filter(o=>o.status==='pending'))await updateDoc(doc(db,'orders',o.id),{status:'confirmed'})}
+ else if(d.un)await updateDoc(doc(db,'orders',d.un),{status:'pending',confirmedAt:deleteField()});
+ else if(d.eo!==undefined){S.eo=d.eo||null;adm()}
+ else if(d.ox){const[id,i]=d.ox.split('|');await updateDoc(doc(db,'orders',id),{['items.'+i]:deleteField(),edited:true,editedAt:serverTimestamp()})}
+ else if(d.op){S.op=Math.max(0,S.op+ +d.op);adm()}
+ else if(d.xl)exportXL();
+ else if(d.bk)backup();
+ else if(b.id==='ia'){const n=$('in_n').value.trim(),pr=parseFloat($('in_p').value);if(!n){toast('اكتب اسم الصنف');return}if(ITEMS.includes(n)){toast('الصنف موجود بالفعل');return}await setDoc(doc(db,'items',String(ITEMS.length)),isNaN(pr)?{n}:{n,price:pr});toast('تمت إضافة الصنف ✓')}
+ else if(d.okall){for(const o of ORD.filter(o=>o.status==='pending'))await updateDoc(doc(db,'orders',o.id),{status:'confirmed',confirmedAt:serverTimestamp()})}
  else if(d.cp){try{await navigator.clipboard.writeText(window._txt||'');toast('تم النسخ')}catch(x){toast('النسخ مش متاح')}}
  else if(d.a){const r=b.closest('.row'),inp=r.querySelector('.q'),i=+d.i;
   if(U&&!ADM){C[i]=Math.max(0,(C[i]||0)+ +d.a);inp.value=C[i]||'';r.classList.toggle('has',C[i]>0);const n=Object.values(C).reduce((a,c)=>a+c,0),s=$('send');s.disabled=!n;s.textContent=n?'إرسال الطلب ('+n+' قطعة)':'اختار الأصناف الأول'}
@@ -222,7 +273,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
 document.addEventListener('change',async e=>{const el=e.target,v=el.value.trim()===''?'':parseFloat(el.value.replace(',','.')),dt=el.dataset;
  try{
  if(el.id==='dt'){S.d=el.value||S.d;adm()}
- else if(dt.oe){const[id,i]=dt.oe.split('|');await updateDoc(doc(db,'orders',id),{['items.'+i]:v>0?v:deleteField()})}
+ else if(dt.oe){const[id,i]=dt.oe.split('|');await updateDoc(doc(db,'orders',id),{['items.'+i]:v>0?v:deleteField(),edited:true,editedAt:serverTimestamp()})}
+ else if(dt.ai){const i=ITEMS.indexOf(el.value.trim());if(i<0){toast('اختار الصنف من القايمة');return}const o=ORD.find(x=>x.id===dt.ai),c=((o&&o.items)||{})[i]||0;el.value='';await updateDoc(doc(db,'orders',dt.ai),{['items.'+i]:c+1,edited:true,editedAt:serverTimestamp()})}
+ else if(dt['in']!==undefined){const n=el.value.trim();if(n)await setDoc(doc(db,'items',dt['in']),{n},{merge:true})}
+ else if(dt.ip!==undefined){await setDoc(doc(db,'items',dt.ip),{price:v===''?deleteField():v},{merge:true})}
  else if(dt.n!==undefined){const i=+dt.n;if(!ADM){C[i]=v>0?v:0;emp()}else{const[t,de]=cur();await put(t,de,i,v===''?0:v);el.closest('.row').classList.toggle('has',v>0)}}
  else if(dt.c!==undefined){await put(S.ct,'',+dt.c,v);el.closest('.row').classList.toggle('has',v!=='')}
  }catch(x){toast('حصل خطأ: '+(x.code||x.message))}});
