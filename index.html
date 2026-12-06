@@ -120,7 +120,7 @@ const JK={
  first:['أول جرد ليك! 🎊 من بكرة هنقارن بقفلة امبارح']};
 function pick(a,seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;return a[h%a.length]}
 function greetCard(){if(!GREET){const h=new Date().getHours(),pl=h<12?JK.mor:h<17?JK.aft:JK.eve;GREET=pl[Math.floor(Math.random()*pl.length)].replace('{n}',esc(P.name.split(' ')[0]))}return'<div class="card" style="font-weight:600">'+GREET+'</div>'}
-function rec(i,d){return FO.filter(o=>o.status==='confirmed'&&o.date===d).reduce((s,o)=>s+((o.items||{})[i]||0),0)}
+function rec(i,d){return FC[d+'|in|'+i]||0}
 function pc(i,d){let b='',r=null;for(const k in FC){const[kd,kt,ki]=k.split('|');if(kt==='close'&&+ki===i&&kd<d&&kd>b){b=kd;r=FC[k]}}return r}
 function hdrE(){$('hx').innerHTML=`<span>${esc(P.name)} · ${P.floor==='كافيتيريا'?P.floor:'دور '+esc(P.floor)}</span> <button class="chip" id="lo2" style="min-height:40px;padding:6px 12px">خروج</button>`}
 function emp(){
@@ -128,6 +128,7 @@ function emp(){
  if(EM.tab==='cnt')empCount();else if(EM.tab==='rep')empRep();else empOrder()}
 function countResult(){
  const d=EM.d;let over=[],short=[],n=0,cmp=0,sold=0;
+ if(EM.ct==='in'){let k=0,tt=0;ITEMS.forEach((nm,i)=>{const v=FC[d+'|in|'+i];if(v!==undefined){k++;tt+=v}});return k?'<b>اتسجل استلام '+k+' صنف 📦</b><div class="sub">'+Math.round(tt*100)/100+' قطعة</div>':'سجّل اللي استلمته النهارده بالقطعة 👇'}
  ITEMS.forEach((nm,i)=>{const v=FC[d+'|'+EM.ct+'|'+i];if(v===undefined)return;n++;
   if(EM.ct==='open'){const p=pc(i,d);if(p===null)return;cmp++;const df=Math.round((v-p)*100)/100;if(df>0)over.push(nm+' (+'+df+')');else if(df<0)short.push(nm+' ('+df+')')}
   else{const o=FC[d+'|open|'+i],op=o!==undefined?o:(pc(i,d)??0),ex=op+rec(i,d);if(v>ex)over.push(nm+' (+'+Math.round((v-ex)*100)/100+')');else sold+=ex-v}});
@@ -137,10 +138,10 @@ function countResult(){
  return'<b>'+m+'</b>'+(short.length?'<div class="sub bad">ناقص عن قفلة امبارح: '+esc(short.join('، '))+'</div>':'')+(over.length?'<div class="sub ok">زيادة: '+esc(over.join('، '))+'</div>':'')+(EM.ct==='close'?'<div class="sub">اتباع النهارده: '+Math.round(sold*100)/100+' قطعة 💰</div>':'')}
 function empCount(){
  const m=$('m');hdrE();$('ti').textContent='جرد '+(P.floor==='كافيتيريا'?P.floor:'دور '+P.floor);
- let h=chips([['open','جرد أول اليوم'],['close','جرد آخر اليوم']],EM.ct,'ect')+'<input class="in" type="date" id="edt" value="'+EM.d+'"><div class="card" id="rc">'+countResult()+'</div><input class="in" id="sq" type="search" placeholder="ابحث عن صنف" value="'+esc(q)+'">';
+ let h=chips([['open','جرد أول اليوم'],['in','استلام اليوم'],['close','جرد آخر اليوم']],EM.ct,'ect')+'<input class="in" type="date" id="edt" value="'+EM.d+'"><div class="card" id="rc">'+countResult()+'</div><input class="in" id="sq" type="search" placeholder="ابحث عن صنف" value="'+esc(q)+'">';
  const L=ITEMS.map((x,i)=>[x,i]).filter(x=>!q.trim()||x[0].includes(q.trim()));
  h+=L.map(([x,i])=>{const v=FC[EM.d+'|'+EM.ct+'|'+i],o=FC[EM.d+'|open|'+i],op=o!==undefined?o:(pc(i,EM.d)??0);
-  const sub=EM.ct==='open'?'قفلة آخر يوم: '+(pc(i,EM.d)??'—'):'فتح '+op+' + استلام '+rec(i,EM.d)+' = '+(op+rec(i,EM.d));
+  const sub=EM.ct==='in'?'بالقطعة':EM.ct==='open'?'قفلة آخر يوم: '+(pc(i,EM.d)??'—'):'فتح '+op+' + استلام '+rec(i,EM.d)+' = '+(op+rec(i,EM.d));
   return`<div class="row${v!==undefined?' has':''}"><span class="nm">${esc(x)}<span class="sub">${sub}</span></span><input class="q w" inputmode="decimal" data-fc="${i}" value="${v===undefined?'':v}"></div>`}).join('');
  const sc=m.scrollTop;m.innerHTML=h;m.scrollTop=sc;
  const sq=$('sq');sq.oninput=()=>{q=sq.value;const p=sq.selectionStart;emp();const z=$('sq');z.focus();z.setSelectionRange(p,p)}}
