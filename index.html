@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E6B5B">
-<title>البوفيه</title>
+<meta name="theme-color" content="#1D4ED8">
+<title>بوفيه النواب</title>
 <link rel="manifest" href="manifest.json" id="mf"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>if(location.hash==="#admin")document.getElementById("mf").href="manifest-admin.json"</script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
-:root{--bg:#EEF3F1;--sf:#fff;--ink:#12302B;--mut:#5F7872;--pri:#0E6B5B;--on:#fff;--ln:#D3DFDB;--bad:#C2312D;--ok:#1B7F4B}
-@media (prefers-color-scheme:dark){:root{--bg:#0F1A18;--sf:#182724;--ink:#E4F0EC;--mut:#8FAAA3;--pri:#3FBFA6;--on:#06201B;--ln:#2A3F3B;--bad:#FF7A72;--ok:#5FD08F}}
+:root{--bg:#EEF2FA;--sf:#fff;--ink:#14213D;--mut:#5B6B8C;--pri:#1D4ED8;--on:#fff;--ln:#D2DAEC;--bad:#C2312D;--ok:#1B7F4B}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1526;--sf:#17213A;--ink:#E6ECFA;--mut:#93A3C6;--pri:#6AA3FF;--on:#06122B;--ln:#2A3858;--bad:#FF7A72;--ok:#5FD08F}}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 18px/1.4 Cairo,Tahoma,Arial,sans-serif;padding-top:env(safe-area-inset-top,0)}
 header{padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--sf);border-bottom:1px solid var(--ln)}
@@ -52,7 +52,7 @@ nav button.on{color:var(--pri);box-shadow:inset 0 3px 0 var(--pri)}
 <nav id="nv" hidden></nav><div id="t"></div>
 <script type="module">
 /* ===== الصق إعدادات Firebase هنا (من إعدادات المشروع) ===== */
-const CFG={apiKey:"AIzaSyAXrGIzcTJV6IILfEl2G7jLNKJC-hUYn4U",authDomain:"minstry-project.firebaseapp.com",projectId:"minstry-project",appId:"1:975831851466:web:bf63c36934167baa046f33"};
+const CFG={apiKey:"AIzaSyCu6Cy-vFy3bTCa82pqPZrbiQX9f52czoo",authDomain:"nawab-buffet.firebaseapp.com",projectId:"nawab-buffet",appId:"1:1014893560171:web:fd392fcd197b2cd5428c2e"};
 /* ========================================================= */
 import{initializeApp,deleteApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,createUserWithEmailAndPassword,signInAnonymously,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -61,7 +61,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 const BASE=["شاى فتله ليبتون", "شاء فتلة بحليب", "شاى فتله كرك", "سحلب", "اعشاب", "قهوة تركى عادية", "قهوة فرنساوى", "قهوة ابو عوف", "كابتشينو", "نسكافية كلاسيك", "نسكافية لبن", "كوفى ميكس", "لبن سادة", "اضافه لبن", "كنز كوكا كولا", "كنز جيب", "عصير علب", "اسبيرو اسباتيس", "فيورى", "عصير هيلثى", "دبل دير", "زبادو", "بريل", "فيروز", "رانى", "فروتس", "فيو كولا", "هيلثى كولا", "ريد بول", "كانز تويست", "مياه 6", "مياه 7", "بيك رولز", "بيك رولز كبير", "ويندز", "شيبسى بانواعه 11", "شيبسى بانواعه 16", "بريك كبير", "شيتوس 11", "دوريتوس 8", "دوريتوس 11", "بريك", "جاجوار 11", "جاجوار 16", "صن بايتس16", "صن بايتس 11", "فلامنكو كبير", "فلامنكو صغير", "شيبسى توست", "بسكوت اولكر ساده", "بسكوت اولكر عجوه", "بسكوت اولكر كبير", "مولتو كينج", "مولتو كبير", "مولتو مينى", "فريسكا", "فريسكا كبيره", "هوهوز", "هوهوز ميكس", "توينكز", "توينكز ميكس", "تودو", "بسكوت اونيرو", "بسكوت اونيرو كبير", "بسكوت معمول", "بسكوت شاى", "بسكوت لوكس", "بسكوت كوكا", "بسكوت داتو", "بسكوت هالى", "بسكوت شوفان كبير", "بسكوت شوفان شيكولاته", "بسكوت شوفان ساده", "بسكوت نايس", "دولشى", "بسكوت ويفر", "بسكريم صغير", "بسكريم كبير", "لمبادا 7", "لمبادا فامليي 12", "كيك دورو 12", "كيك دورو 15", "هوهوز كبير اوووي", "اوريو", "شيكولاته ديرى ميلك", "شيكولاته مورو", "بابلي", "كتاكيتو", "لاراش", "شوجر", "شكولاتة تويكس45", "بالاكس", "جلاكسي", "بلوكس 7", "بلوكس 12", "كتكات 2", "كتكات", "تاو تاو", "سي كمارا", "بسكوت سادة", "شوكلاتة سي كمارا", "باتية", "مخبوزات ب 20", "مخبوزات ب 25", "ريتس", "جي كولا", "ديلينو", "توريكس", "براندبيت", "مارشيملو 11", "ساندوتش فول", "ساندوتش طعمية", "ساندوتش بطاطس", "ساندوتش لانشون دجاج", "ساندوتش لانشون لحم", "ساندوتش جبنه رومى", "ساندوتش جبنه فيتا", "ساندوتش بابا غنوج", "ساندوتش بيض مسلوق", "ساندوتش بيض اومليت", "ساندوتش ميكس", "ساندوتش حلاوة بالقشطة", "طبق فول", "طبق بطاطس", "قرس طعمية", "بيضه مسلوقه", "علبه سلطه", "فول اسكندرانى", "طبق فيتا", "رغيف عيش شامى", "رغيف عيش بلدى", "مسقعة باللحمة المفرومة", "ساندوتش مسقعه", "بطاطس مهروسه", "لانشون على رومى", "اومليت علي رومي", "بطاطس علي رومي", "بيض بالبسطرمة", "مربي", "وجبة فاهيتا", "كبدة", "شيش", "استريبس", "نجرسكو", "كفتة", "حواوشي", "نص فرخة", "بيتزا فراخ", "ربع فرخة", "سجق", "وجبه بوكس", "بشامل", "برجر بالبيض", "برجر سادة", "وجبة شيش", "فيلية", "فاهيتا", "شاورما", "هوت دوج"];
 const ITEMS=BASE.slice(),PRICE={},ITD={};
 function subItems(){onSnapshot(collection(db,'items'),s=>{s.docs.forEach(d=>{const i=+d.id,x=d.data();ITD[d.id]=x;if(x.n)ITEMS[i]=x.n;if(x.price!==undefined)PRICE[i]=x.price});for(let k=0;k<ITEMS.length;k++)if(ITEMS[k]===undefined)ITEMS[k]='صنف '+k;later(()=>{ADM?adm():(P?emp():0)})},()=>{})}
-const FL=['الثاني','الثالث','الرابع','الخامس','السادس','السابع','كافيتيريا'];
+const FL=Array.from({length:25},(_,i)=>String(i+1));
 const OUT=FL.concat(['خارجي','هالك']);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -72,7 +72,7 @@ const ADM=location.hash==='#admin';
 const ADMIN_EMAIL='mostafa.amer05.ma@gmail.com';
 addEventListener('hashchange',()=>location.reload());
 let db,auth,U=null;
-try{const app=initializeApp(CFG);auth=getAuth(app);db=getFirestore(app)}catch(e){$('m').innerHTML='<div class="em">إعدادات Firebase ناقصة. راجع ملف README.</div>'}
+try{const app=initializeApp(CFG,'nawab');auth=getAuth(app);db=getFirestore(app)}catch(e){$('m').innerHTML='<div class="em">إعدادات Firebase ناقصة. راجع ملف README.</div>'}
 const busy=()=>/INPUT|TEXTAREA/.test(document.activeElement.tagName);
 let idle=null;const later=f=>{idle=f;if(!busy())f()};
 document.addEventListener('focusout',()=>setTimeout(()=>{if(idle&&!busy()){const f=idle;idle=null;f()}},150));
@@ -100,7 +100,7 @@ function loginView(){
  if(LS.f)h+=L.length?'<p>اختار اسمك</p>'+chips(L.map(x=>[x.id,esc(x.name)]),LS.id,'ls')+(LS.id?'<input class="in" id="lpin" type="password" inputmode="numeric" placeholder="الرقم السري" dir="ltr"><button class="btn" id="lg" style="width:100%">دخول</button>':''):'<div class="em">مفيش أسماء متسجلة في الدور ده. كلم المدير.</div>';
  $('m').innerHTML=h}
 function empOrder(){
- const m=$('m');$('ti').textContent='طلب من البوفيه';
+ const m=$('m');$('ti').textContent='طلب من بوفيه النواب';
  $('hx').innerHTML=`<span>${esc(P.name)} · ${P.floor==='كافيتيريا'?P.floor:'دور '+esc(P.floor)}</span> <button class="chip" id="lo2" style="min-height:40px;padding:6px 12px">خروج</button>`;
  const n=Object.values(C).reduce((a,b)=>a+b,0);
  let h=greetCard()+'<input class="in" id="sq" type="search" placeholder="ابحث عن صنف" value="'+esc(q)+'">';
